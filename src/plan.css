@@ -1,0 +1,28 @@
+.oc-plan-card {
+    max-height: 55vh;
+    overflow: auto;
+    padding: 10px 12px;
+    border: 1px solid #d4be9866;
+    border-radius: 10px;
+    background: #282828;
+    color: #e2d9cc;
+    font: 13px/1.5 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.oc-plan-card :is(header, li) { display: flex; align-items: baseline; gap: 8px; }
+.oc-plan-card :is(header, small, summary) { color: #d4be98; font-size: 12px; }
+.oc-plan-card :is(header span, small) { margin-inline-start: auto; white-space: nowrap; }
+.oc-plan-card :is(ul, p) { margin: 0; padding: 0; }
+.oc-plan-card li { margin-top: 6px; }
+.oc-plan-card i { box-sizing: border-box; flex: 0 0 11px; height: 11px; border: 1px solid #b8ac94; border-radius: 50%; }
+.oc-plan-card [data-state="completed"] i { border: solid #a8b665; border-width: 0 0 2px 2px; height: 6px; transform: translateY(-2px) rotate(-45deg); border-radius: 0; }
+.oc-plan-card [data-state="in_progress"] { color: #f1e9da; font-weight: 600; }
+.oc-plan-card [data-state="in_progress"] i { border-color: #d3869b; background: #d3869b; box-shadow: inset 0 0 0 2px #282828; }
+.oc-plan-card [data-state="paused"] i { border-width: 0 3px; border-radius: 0; }
+.oc-plan-card [data-state="cancelled"] i { height: 0; border-radius: 0; transform: translateY(-4px); }
+.oc-plan-card [data-state="cancelled"] span { text-decoration: line-through; }
+.oc-plan-card :is(details, details section) { border-top: 1px solid #d4be9866; margin-top: 10px; padding-top: 8px; }
+.oc-plan-card summary { cursor: pointer; padding-block: 4px; }
+.oc-plan-card summary:hover { color: #f1e9da; }
+.oc-plan-card:focus-visible, .oc-plan-card summary:focus-visible { outline: 2px solid #d3869b; outline-offset: -2px; }

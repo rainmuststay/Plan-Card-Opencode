@@ -49,7 +49,7 @@ const service = {
 };
 const contrib = { Refresh() { refreshes++; }, Withdraw() { withdrawn++; } };
 vm.runInNewContext(fs.readFileSync(__dirname + '/init.js', 'utf8'), {
-    module: mod, require: id => id === '@opencode/ui' ? node : { defineWindow: setup => setup },
+    module: mod, require: id => id === './plan' ? require(id) : id === '@opencode/ui' ? node : { defineWindow: setup => setup },
     task: { spawn: fn => jobs.push(fn()) }, Date: { now: () => now },
     setTimeout: fn => { pending = fn; return 2; }, clearTimeout: () => { pending = null; },
     setInterval: fn => { timer = fn; return 1; }, clearInterval: () => { timer = null; },
