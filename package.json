@@ -1,8 +1,8 @@
 {
   "name": "plan-card-opencode",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
-  "description": "Per-request task checklists with live timers for OpenCode Desktop",
+  "description": "Always-visible task card with live timers and selectable detail levels for OpenCode Desktop",
   "exports": { "./gui-experimental": "./src/plugin.toml" },
   "scripts": { "test": "node src/test.cjs" }
 }

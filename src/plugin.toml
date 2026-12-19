@@ -1,5 +1,10 @@
 id = "plan-card"
 name = "Plan card"
-version = "1.5.0"
-contract = "1.15"
-description = "Track a plan per request, including mid-run revisions and task timers."
+version = "1.6.0"
+contract = "1.22"
+capabilities = ["server-rpc"]
+description = "Always-visible per-request task card with live timers and selectable detail levels."
+
+[[stores]]
+name = "detail"
+scope = "global"
