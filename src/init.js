@@ -48,7 +48,7 @@ module.exports = plugin.defineWindow(ctx => {
             return plan ? card(plan.rows, plan.carried) : null;
         },
     });
-    // Rune can defer the assistant footer until the reply finishes.
+    // Desktop can defer the assistant footer until the reply finishes.
     const pill = ctx.AddComposerPill({
         id: "progress", order: 10,
         show(props) {

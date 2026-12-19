@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="Plan Card for OpenCode Desktop">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#282828"/><stop offset="1" stop-color="#31302f"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d3869b"/><stop offset="1" stop-color="#e2a6b8"/></linearGradient>
+    <clipPath id="clip"><rect width="1200" height="260" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="260" fill="url(#bg)"/>
+    <circle cx="1080" cy="20" r="180" fill="#d3869b" opacity="0.06"/>
+    <circle cx="720" cy="260" r="150" fill="#7caea3" opacity="0.05"/>
+    <rect x="40" y="34" width="12" height="12" rx="3" fill="#d3869b" opacity="0.75"/>
+    <rect x="58" y="34" width="12" height="12" rx="3" fill="#d3869b" opacity="0.35"/>
+    <rect x="76" y="34" width="12" height="12" rx="3" fill="#7caea3" opacity="0.55"/>
+    <text x="72" y="96" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="17" font-weight="700" letter-spacing="4" fill="#7caea3">LIVE TASK CHECKLISTS</text>
+    <text x="70" y="158" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="64" font-weight="800" fill="#f1e9da">Plan <tspan fill="#d3869b">Card</tspan></text>
+    <text x="72" y="194" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="18" fill="#d4be98">One plan per request, with live progress</text>
+    <text x="72" y="219" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="18" fill="#d4be98">and timers for OpenCode Desktop.</text>
+    <g transform="translate(736 28)">
+      <rect x="0" y="0" width="400" height="204" rx="16" fill="#31302f" stroke="#3c3836" stroke-width="2"/>
+      <rect x="20" y="20" width="44" height="6" rx="3" fill="#d3869b" opacity="0.85"/>
+      <text x="20" y="53" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#f1e9da">Plan</text>
+      <text x="380" y="53" text-anchor="end" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="14" fill="#d4be98">2/3 · 1m 18s</text>
+      <g transform="translate(20 78)">
+        <path d="m2 9 4 4 8-9" fill="none" stroke="#a8b665" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="24" y="11" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="15" fill="#d4be98">Check the plugin files</text>
+        <text x="360" y="11" text-anchor="end" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="14" fill="#d4be98">48s</text>
+      </g>
+      <g transform="translate(20 112)">
+        <rect x="1" y="1" width="14" height="14" rx="7" fill="none" stroke="#d3869b" stroke-width="2"/>
+        <circle cx="8" cy="8" r="3" fill="#d3869b"/>
+        <text x="24" y="13" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#f1e9da">Write setup and usage docs</text>
+        <text x="360" y="13" text-anchor="end" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="14" fill="#d4be98">30s</text>
+      </g>
+      <g transform="translate(20 146)">
+        <rect x="1" y="1" width="14" height="14" rx="7" fill="none" stroke="#b8ac94" stroke-width="2"/>
+        <text x="24" y="13" font-family="Inter, Segoe UI, -apple-system, DejaVu Sans, sans-serif" font-size="15" fill="#d4be98">Test, publish and verify</text>
+      </g>
+    </g>
+    <rect x="1" y="1" width="1198" height="258" rx="13" fill="none" stroke="#3c3836" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,72 +1,103 @@
-# Plan Card Opencode
+<div align="center">
 
-See what the agent has finished, what it’s working on, and how long each step took. Plan Card turns [Todo Tree](https://github.com/JS-2006/opencode-todo-tree) updates into a live checklist with a **Plan** button above the message box.
+<img src="docs/banner.svg" width="100%" alt="Plan Card for OpenCode Desktop"/>
 
-| App | Where to find your plans | Download v1.4.0 | Install |
-| --- | --- | --- | --- |
-| OpenCode Desktop | Click **Plan** for the current checklist. Expand **Earlier plans** for previous requests in the loaded conversation. | [Desktop ZIP](https://github.com/Mayvhen/Plan-Card-Opencode/releases/download/v1.4.0/plan-card-opencode-v1.4.0.zip) | [Desktop guide](#opencode-desktop) |
-| OpenCode Rune | Click **Plan** or read the cards inline under the agent’s replies. | [Rune ZIP](https://github.com/Mayvhen/Plan-Card-Opencode/releases/download/v1.4.0/plan-card-rune-v1.4.0.zip) | [Rune guide](#opencode-rune) |
+</div>
 
-![Rune showing one completed step, one running step, one pending step, and the Plan button with elapsed time](docs/plan-card.png)
+<div align="center"><img src="docs/divider.svg" width="100%" alt=""/></div>
 
-*The Rune edition tracking its own release. The glasses button is a separate plugin. Standard Desktop shows the checklist in a popover rather than under replies.*
+<div align="center">
 
-## Install on Linux
+[![OpenCode Desktop](https://img.shields.io/badge/OpenCode-Desktop-d3869b?style=for-the-badge&logoColor=282828)](https://opencode.ai/)
+[![Version](https://img.shields.io/badge/version-v1.5.0-7caea3?style=for-the-badge&logoColor=282828)](https://github.com/rainmuststay/Plan-Card-Opencode/releases/latest)
+[![JavaScript](https://img.shields.io/badge/JavaScript-f1e9da?style=for-the-badge&logo=javascript&logoColor=282828)](https://github.com/rainmuststay/Plan-Card-Opencode)
 
-Choose the ZIP for your app, not GitHub’s source archive. Both editions need OpenCode v2 and the `opencode-todo-tree` server plugin. Neither ZIP is a terminal plugin. The examples below assume you’re in your download directory and use the default config paths.
+</div>
 
-### OpenCode Desktop
+See what the agent has finished, what it is working on, and how long each step took. Plan Card turns [Todo Tree](https://github.com/JS-2006/opencode-todo-tree) updates into a live checklist with a **Plan** button above the message box.
 
-For the standard desktop app with [GUI plugin support](https://opencode.ai/docs/build/plugins/gui). Built with `@opencode/plugin` 2.5.1. The GUI API is experimental.
+<div align="center">
 
-1. Extract the **Desktop ZIP**:
+<img src="docs/plan-card.png" width="780" alt="Plan Card showing one completed step, one running step, one pending step, and the Plan button with elapsed time"/>
 
-   ```sh
-   mkdir -p ~/.config/opencode/extensions
-   unzip plan-card-opencode-v1.4.0.zip -d ~/.config/opencode/extensions/
-   ```
+<sub>Plan Card tracking its own release. The neighboring pill belongs to a separate plugin.</sub>
 
-2. In your global `~/.config/opencode/opencode.json` or `opencode.jsonc`, merge these entries into `plugins`. Keep your existing settings and don’t duplicate Todo Tree. The relative path points to the extracted directory containing `package.json`.
+</div>
 
-   ```json
-   {
-     "$schema": "https://opencode.ai/config.json",
-     "plugins": ["opencode-todo-tree", "./extensions/opencode-plan-card"]
-   }
-   ```
+<div align="center"><img src="docs/divider.svg" width="100%" alt=""/></div>
 
-3. Check **Settings → Extensions → Plugins** to make sure the GUI is enabled. Open a regular conversation and click **Plan**. No build or npm install is needed.
+<div align="center"><img src="docs/title-features.svg" alt="features"/></div>
 
-### OpenCode Rune
+<table>
+  <tr>
+    <td width="33%" valign="top" align="center">
+      <h3>per request</h3>
+      <p>Each prompt gets its own checklist. Earlier plans stay available in the conversation instead of leaving one endless list.</p>
+    </td>
+    <td width="33%" valign="top" align="center">
+      <h3>live timers</h3>
+      <p>Every task records active time while it is in progress, with a live total and per-step durations. Interrupted work is paused.</p>
+    </td>
+    <td width="33%" valign="top" align="center">
+      <h3>revisions</h3>
+      <p>Changing your request mid-run revises the same plan. Completed steps and unchanged task timings are preserved.</p>
+    </td>
+  </tr>
+</table>
 
-For [Rune](https://github.com/anomalyco/opencode-rune) with plugin contract **1.15** and a local session.
+<div align="center"><img src="docs/divider.svg" width="100%" alt=""/></div>
 
-1. Add `"opencode-todo-tree"` to the `plugins` array in `~/.config/opencode/opencode.json` or `opencode.jsonc` if it isn’t already there. Do **not** add the Rune folder to this array.
-2. Extract the **Rune ZIP**:
+<div align="center"><img src="docs/title-usage.svg" alt="usage"/></div>
 
-   ```sh
-   mkdir -p ~/.local/share/rune-opencode/plugins
-   unzip plan-card-rune-v1.4.0.zip -d ~/.local/share/rune-opencode/plugins/
-   ```
+Ask the agent to **"Use Todo Tree to inspect the project, run the tests, and summarize the results."** Click **Plan** to see the steps without scrolling back through the conversation.
 
-3. Check that `~/.local/share/rune-opencode/plugins/plan-card/plugin.toml` exists. Reload Rune’s plugins and review the **Plan card** trust prompt before approving. When upgrading, replace the whole plugin, including the new `plan.js` file.
-
-## One plan per request
-
-Ask the agent to **“Use Todo Tree to inspect the project, run the tests, and summarize the results.”** Click **Plan** to see the steps without scrolling back through the conversation.
-
-- **Change the request while it runs.** Send “Also check the README.” The existing plan stays visible as **Plan from before your last message** until the agent publishes its revision. Unchanged steps keep their times.
-- **Start something new.** Once the agent goes idle, your next request starts fresh. Previous checklists stay available in the conversation. A reply without a task list doesn’t inherit the last one.
+- **Change the request while it runs.** Send "Also check the README." The existing plan stays visible as **Plan from before your last message** until the agent publishes its revision. Unchanged steps keep their times.
+- **Start something new.** Once the agent goes idle, your next request starts fresh. Previous checklists stay available in the conversation. A reply without a task list does not inherit the last one.
 - **Read the timers.** The total adds up time marked in progress, not the entire chat duration. Timers stop when the run ends. Steps with no recorded start have no duration. Renaming a task or moving it under a different parent can reset its timer.
+- **Nested tasks** show their hierarchy with indentation, so larger plans stay readable.
 
 If you see **No tasks yet**, confirm that the agent called `todo_tree` rather than writing a Markdown checklist.
 
 ### Ask the agent to maintain plans automatically
 
-Plan Card displays task updates. It doesn’t rewrite prompts or modify your agent settings. To request automatic planning, add this optional instruction to your project’s `AGENTS.md` or to `~/.config/opencode/AGENTS.md` for all projects:
+Plan Card displays task updates. It does not rewrite prompts or modify your agent settings. To request automatic planning, add this optional instruction to your project's `AGENTS.md` or to `~/.config/opencode/AGENTS.md` for all projects:
 
-> When `todo_tree` is available, start a fresh plan for each new work request after a final reply. Mark one step in progress at a time and update it when finished. If I change the request while work is running, revise the same complete tree before continuing. Preserve completed steps and unchanged task names, add new steps, and cancel superseded work.
+> When `todo_tree` is available, you MUST use it. On EVERY user request, before replying or calling any other tool, call `todo_tree` with a complete plan tree for that request (statuses: pending, in_progress, completed, cancelled; exactly one node in_progress). Call `todo_tree` again whenever a step starts or finishes, or if the plan changes. Replace the previous session's tree on a new request, and keep completed steps and unchanged task names when revising mid-run. Never mark unfinished work done.
 
-## Development
+<div align="center"><img src="docs/divider.svg" width="100%" alt=""/></div>
 
-Run `npm ci` and `npm test` with Node.js 22.12+ from the repository root. This checks the Rune window, builds the Desktop bundle, and mounts the bundle in a simulated session. Both editions use `src/plan.js` for request boundaries, progress, and elapsed time.
+<div align="center"><img src="docs/title-install.svg" alt="install"/></div>
+
+Plan Card is a GUI plugin for **OpenCode Desktop**. It needs OpenCode v2 and the [`opencode-todo-tree`](https://github.com/JS-2006/opencode-todo-tree) server plugin. It is not a terminal plugin.
+
+| Download | Version | Requirements |
+| --- | --- | --- |
+| [plan-card-opencode-v1.5.0.zip](https://github.com/rainmuststay/Plan-Card-Opencode/releases/download/v1.5.0/plan-card-opencode-v1.5.0.zip) | v1.5.0 | OpenCode Desktop, OpenCode v2, `opencode-todo-tree` |
+
+1. Download the ZIP above, not GitHub's source archive.
+
+2. Extract it into your global OpenCode plugins folder:
+
+   ```sh
+   mkdir -p ~/.config/opencode/plugins
+   unzip plan-card-opencode-v1.5.0.zip -d ~/.config/opencode/plugins/
+   ```
+
+   The archive extracts a `plan-card/` folder containing `plugin.toml`, `init.js`, `plan.js`, and an icon.
+
+3. Make sure `"opencode-todo-tree"` is in the `plugins` array of your global `~/.config/opencode/opencode.json` or `opencode.jsonc`. Keep your existing entries.
+
+   ```json
+   {
+     "$schema": "https://opencode.ai/config.json",
+     "plugins": ["opencode-todo-tree"]
+   }
+   ```
+
+4. Open **Settings > Extensions > Plugins** (or reload plugins) and check that **Plan card** appears. Review the plugin prompt if OpenCode asks for confirmation, then open a regular conversation and click **Plan**.
+
+If you prefer to configure the plugin path explicitly, add `"./plugins/plan-card"` to the same `plugins` array. Relative paths resolve from the config file that contains them.
+
+<div align="center"><img src="docs/divider.svg" width="100%" alt=""/></div>
+
+<div align="center"><img src="docs/footer.svg" width="100%" alt="one request. one plan. every step timed."/></div>

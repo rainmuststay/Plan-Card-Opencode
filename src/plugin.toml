@@ -1,5 +1,5 @@
 id = "plan-card"
 name = "Plan card"
-version = "1.4.0"
+version = "1.5.0"
 contract = "1.15"
 description = "Track a plan per request, including mid-run revisions and task timers."
