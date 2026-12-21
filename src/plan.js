@@ -106,9 +106,20 @@ function addDetail(rows, action) {
     return true;
 }
 
+function userText(msg) {
+    if (typeof msg.text === "string") return msg.text;
+    if (!Array.isArray(msg.content)) return "";
+    return msg.content.filter(part => part?.type === "text" && typeof part.text === "string")
+        .map(part => part.text).join(" ");
+}
+
 // Keep plan changes from the transcript for per-request history; live actions come from events.
 function record(msg) {
     const entry = { id: msg.id, type: msg.type, at: msg.time?.created, changes: [] };
+    if (msg.type === "user") {
+        entry.text = userText(msg);
+        return entry;
+    }
     if (msg.type !== "assistant" || !Array.isArray(msg.content)) return entry;
     for (const part of msg.content) {
         if (part?.type !== "tool" || part.name !== "todo_tree" || part.state?.status !== "completed") continue;
@@ -125,8 +136,11 @@ function restore(history) {
     for (const msg of history) {
         if (msg.type === "user") {
             if (!plan || plan.ended) {
-                plan = { rows: [], prompts: [], carried: false, ended: false, endedAt: null };
+                plan = { rows: [], prompts: [], followups: [], carried: false, ended: false, endedAt: null };
                 plans.push(plan);
+            } else if (plan.prompts.length) {
+                const text = typeof msg.text === "string" ? msg.text.replace(/\s+/g, " ").trim() : "";
+                if (text) plan.followups.push({ id: msg.id, text, at: msg.at });
             }
             plan.prompts.push(msg.id);
             plan.carried = plan.rows.length > 0;

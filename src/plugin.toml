@@ -1,6 +1,6 @@
 id = "plan-card"
 name = "Plan card"
-version = "1.6.0"
+version = "1.7.0"
 contract = "1.22"
 capabilities = ["server-rpc"]
 description = "Always-visible per-request task card with live timers and selectable detail levels."

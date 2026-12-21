@@ -1,6 +1,6 @@
 {
   "name": "plan-card-opencode",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "description": "Always-visible task card with live timers and selectable detail levels for OpenCode Desktop",
   "exports": { "./gui-experimental": "./src/plugin.toml" },

@@ -17,7 +17,7 @@ function mark(status) {
         border: active ? "#d3869b" : "#b8ac94" }, active ? [ui.box({ w: 5, h: 5, radius: 3, fill: "#d3869b" })] : []);
 }
 
-function card(rows, carried, mode) {
+function card(rows, carried, mode, followups) {
     const now = Date.now();
     const title = rows.some(r => r.status === "paused") ? "Plan paused" : carried ? "Plan from before your last message" : "Plan";
     const summaryText = rows.length ? summary(rows, now) : "";
@@ -29,6 +29,18 @@ function card(rows, carried, mode) {
         ui.text("No tasks yet", { size: 13, weight: "medium", color: "#f1e9da" }),
         ui.text("Steps appear when the agent starts a plan for this request.", { ...caption, wrap: true }),
     ]) : null;
+    const notes = [];
+    for (const item of Array.isArray(followups) ? followups : []) {
+        const text = item && typeof item.text === "string" ? item.text.replace(/\s+/g, " ").trim() : "";
+        if (text) notes.push(text);
+    }
+    const noteRows = (prefix, indent) => notes.map((text, n) => ui.row({ key: prefix + "-note-" + n,
+        w: "full", align: "start", gap: 6, pl: indent, role: "listitem", label: "You: " + text }, [
+        ui.box({ w: 8, h: 20, center: true }, [ui.box({ w: 4, h: 4, radius: 2, fill: "#e2a6b8" })]),
+        ui.text("You: " + text, { size: 12, lineHeight: 18, grow: 1, minW: 0, wrap: true, color: "#d4be98" }),
+    ]));
+    const activeIndex = rows.findIndex(r => r.status === "in_progress");
+    const noteAt = rows.length ? (activeIndex >= 0 ? activeIndex : rows.length - 1) : -1;
     const items = [];
     rows.forEach((row, i) => {
         const active = row.status === "in_progress";
@@ -40,6 +52,7 @@ function card(rows, carried, mode) {
                 weight: active ? "medium" : "regular", color: active ? "#f1e9da" : "#d4be98" }),
             duration ? ui.text(duration, { ...caption, lineHeight: 20 }) : null,
         ]));
+        if (i === noteAt) items.push(...noteRows(String(i), row.depth * 16 + 26));
         if (mode === "normal") return;
         const details = Array.isArray(row.details) ? row.details : [];
         const seen = new Set();
@@ -55,6 +68,7 @@ function card(rows, carried, mode) {
             ]));
         }
     });
+    if (!rows.length) items.push(...noteRows("empty", 26));
     return ui.col({ w: "full", my: 8, pad: 12, gap: 6, radius: 10, fill: "#31302f", border: "#3c3836",
         borderWidth: 1, maxH: 360, scrollY: true, role: "list", label: title }, [header, empty, ...items]);
 }
@@ -73,14 +87,14 @@ module.exports = plugin.defineWindow(ctx => {
         id: "plan", at: "session.message.footer",
         render(view, props) {
             const plan = current(props) && cards.get(props.messageId);
-            return plan && plan !== active ? card(plan.rows, plan.carried, detailMode()) : null;
+            return plan && plan !== active ? card(plan.rows, plan.carried, detailMode(), plan.followups) : null;
         },
     });
     const composer = ctx.AddSlot({
         id: "active-plan", at: "composer.before",
         render(view, props) {
             if (!current(props) || props.draft) return null;
-            return card(active?.rows || [], active?.carried || false, detailMode());
+            return card(active?.rows || [], active?.carried || false, detailMode(), active?.followups || []);
         },
     });
     const pill = ctx.AddComposerPill({
@@ -152,6 +166,7 @@ module.exports = plugin.defineWindow(ctx => {
                     plan.carried = rp.carried;
                 }
                 plan.prompts = rp.prompts.slice();
+                plan.followups = (rp.followups || []).slice();
                 if (added) plan.carried = plan.rows.length > 0;
                 else if (rp.rows.length && !plan.treeJson) plan.carried = rp.carried;
                 if (rp.ended) {

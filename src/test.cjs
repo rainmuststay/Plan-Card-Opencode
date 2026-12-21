@@ -12,6 +12,7 @@ assert.equal(
     plan.describeAction({ name: "shell", command: "grep y logs.txt" }, "detailed"),
     'Running "grep y logs.txt" in the terminal',
 );
+assert.equal(plan.record({ id: "u1", type: "user", text: "check symlink", time: { created: 1 } }).text, "check symlink");
 
 const node = {
     box: (props, children) => ({ kind: "box", props, children: children || [] }),
@@ -176,9 +177,9 @@ const change = async extra => {
     assert.equal(pillInfo().tone, 'success');
     assert.equal(pillInfo('s2'), null);
     const prior = texts(activeCard());
-    const addTurn = (role, messageId) => {
+    const addTurn = (role, messageId, text) => {
         turns.push({role, messageId, timestamp: now});
-        history.unshift({type: role, id: messageId, time: {created: now}});
+        history.unshift({type: role, id: messageId, text, time: {created: now}});
         signals.timeline();
     };
     const end = async () => {
@@ -200,15 +201,16 @@ const change = async extra => {
     await change();
     now += 3000;
     assert.deepEqual(texts(activeCard()), ['Plan', '0/1 · 3s', 'Read', '3s']);
-    addTurn('user', 'u3');
+    addTurn('user', 'u3', 'Make it work for more than one platform');
     addTurn('assistant', 'm3');
     await flush();
     assert.equal(draw('m2'), null);
     assert.equal(texts(activeCard())[0], 'Plan from before your last message');
+    assert.ok(texts(activeCard()).includes('You: Make it work for more than one platform'));
     tree.push({content: 'Also test', status: 'pending'});
     await change();
     now += 2000;
-    assert.deepEqual(texts(activeCard()), ['Plan', '0/2 · 5s', 'Read', '5s', 'Also test']);
+    assert.deepEqual(texts(activeCard()), ['Plan', '0/2 · 5s', 'Read', '5s', 'You: Make it work for more than one platform', 'Also test']);
     tree[0].status = 'completed';
     tree[1].status = 'in_progress';
     await change();
@@ -218,7 +220,7 @@ const change = async extra => {
     assert.equal(timer, null);
     signals.route();
     await flush();
-    assert.deepEqual(texts(activeCard()), ['Plan paused', '1/2 · 6s', 'Read', '5s', 'Also test', '1s']);
+    assert.deepEqual(texts(activeCard()), ['Plan paused', '1/2 · 6s', 'Read', '5s', 'Also test', '1s', 'You: Make it work for more than one platform']);
     assert.deepEqual(texts(draw('m1')), prior);
     addTurn('user', 'u4');
     addTurn('assistant', 'm4');
@@ -228,10 +230,15 @@ const change = async extra => {
     assert.equal(pillInfo().label, 'Plan · Normal');
     assert.ok(pillInfo().title.includes('No tasks yet'));
     assert.deepEqual(texts(draw('m1')), prior);
+    addTurn('user', 'u5', 'Just confirm if the symlink exists');
+    addTurn('assistant', 'm5');
+    await flush();
+    assert.deepEqual(texts(activeCard()), ['Plan', 'No tasks yet', 'Steps appear when the agent starts a plan for this request.', 'You: Just confirm if the symlink exists']);
     tree = [{ content: 'Live task', status: 'in_progress' }];
     signals['rpc.todo-tree.updated']({ data: { sessionID: 's1' } });
     await flush();
     assert.ok(texts(activeCard()).includes('Live task'));
+    assert.ok(texts(activeCard()).includes('You: Just confirm if the symlink exists'));
     session = null;
     signals.route();
     assert.equal(pillInfo(), null);
