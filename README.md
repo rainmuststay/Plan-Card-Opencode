@@ -9,7 +9,7 @@
 <div align="center">
 
 [![OpenCode Desktop](https://img.shields.io/badge/OpenCode-Desktop-d3869b?style=for-the-badge&logoColor=282828)](https://opencode.ai/)
-[![Version](https://img.shields.io/badge/version-v1.6.0-7caea3?style=for-the-badge&logoColor=282828)](https://github.com/rainmuststay/Plan-Card-Opencode/releases/latest)
+[![Version](https://img.shields.io/badge/version-v1.7.0-7caea3?style=for-the-badge&logoColor=282828)](https://github.com/rainmuststay/Plan-Card-Opencode/releases/latest)
 [![JavaScript](https://img.shields.io/badge/JavaScript-f1e9da?style=for-the-badge&logo=javascript&logoColor=282828)](https://github.com/rainmuststay/Plan-Card-Opencode)
 
 </div>
@@ -79,7 +79,7 @@ Plan Card is a GUI plugin for **OpenCode Desktop**. It needs OpenCode v2 and the
 
 | Download | Version | Requirements |
 | --- | --- | --- |
-| [plan-card-opencode-v1.6.0.zip](https://github.com/rainmuststay/Plan-Card-Opencode/releases/download/v1.6.0/plan-card-opencode-v1.6.0.zip) | v1.6.0 | OpenCode Desktop, OpenCode v2, `opencode-todo-tree` |
+| [plan-card-opencode-v1.7.0.zip](https://github.com/rainmuststay/Plan-Card-Opencode/releases/download/v1.7.0/plan-card-opencode-v1.7.0.zip) | v1.7.0 | OpenCode Desktop, OpenCode v2, `opencode-todo-tree` |
 
 1. Download the ZIP above, not GitHub's source archive.
 
@@ -87,7 +87,7 @@ Plan Card is a GUI plugin for **OpenCode Desktop**. It needs OpenCode v2 and the
 
    ```sh
    mkdir -p ~/.config/opencode/plugins
-   unzip plan-card-opencode-v1.6.0.zip -d ~/.config/opencode/plugins/
+   unzip plan-card-opencode-v1.7.0.zip -d ~/.config/opencode/plugins/
    ```
 
    The archive extracts a `plan-card/` folder containing `plugin.toml`, `init.js`, `plan.js`, and `icons/plan-list.svg`.
