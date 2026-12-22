@@ -14,7 +14,7 @@
 
 </div>
 
-See what the agent has finished, what it is working on, and how long each step took. Plan Card turns [Todo Tree](https://github.com/JS-2006/opencode-todo-tree) updates into an always-visible live checklist above the message box, with a **Plan** pill that switches how much live detail appears under each task.
+**Plan Card** keeps a live checklist above the OpenCode Desktop message box. Follow the active task, check how long each step took, or switch the **Plan** pill to see individual actions. The checklist comes from [Todo Tree](https://github.com/JS-2006/opencode-todo-tree).
 
 <div align="center">
 
@@ -26,6 +26,7 @@ See what the agent has finished, what it is working on, and how long each step t
 
 <div align="center"><img src="docs/divider.svg" width="100%" alt=""/></div>
 
+<a name="features"></a>
 <div align="center"><img src="docs/title-features.svg" alt="features"/></div>
 
 <table>
@@ -47,9 +48,14 @@ See what the agent has finished, what it is working on, and how long each step t
 
 <div align="center"><img src="docs/divider.svg" width="100%" alt=""/></div>
 
+<a name="usage"></a>
 <div align="center"><img src="docs/title-usage.svg" alt="usage"/></div>
 
-Ask the agent to **"Use Todo Tree to inspect the project, run the tests, and summarize the results."** The plan card appears above the message box and updates as the agent works.
+Try this prompt:
+
+> Use Todo Tree to inspect the project, run the tests, and summarize the results.
+
+The plan card appears above the message box and updates as the agent works.
 
 - **Switch detail levels.** Click the **Plan** pill above the composer:
   - **Normal** shows the task list only.
@@ -73,6 +79,7 @@ Plan Card displays task updates. It does not rewrite prompts or modify your agen
 
 <div align="center"><img src="docs/divider.svg" width="100%" alt=""/></div>
 
+<a name="install"></a>
 <div align="center"><img src="docs/title-install.svg" alt="install"/></div>
 
 Plan Card is a GUI plugin for **OpenCode Desktop**. It needs OpenCode v2 and the [`opencode-todo-tree`](https://github.com/JS-2006/opencode-todo-tree) server plugin. It is not a terminal plugin.
